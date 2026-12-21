@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eodn0929-glitch.github.io/love-balance-play/sitemap.xml

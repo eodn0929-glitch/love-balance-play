@@ -5,6 +5,7 @@
 
 - **공개 URL**: https://eodn0929-glitch.github.io/love-balance-play/
 - **저장소**: https://github.com/eodn0929-glitch/love-balance-play (public)
+- **GitHub Pages**: `main` 브랜치 `/` (root) · HTTPS 강제 · Deploy from a branch
 
 ## 구성
 
@@ -14,8 +15,7 @@
 | `og-cover.png` | Open Graph / X 공유 미리보기 이미지 (1200×630) |
 | `robots.txt` | 검색 크롤링 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 검색엔진용 사이트맵 |
-| `.nojekyll` | GitHub Pages Jekyll 처리 생략 |
-| `deploy.sh` | 저장소 생성 → 푸시 → Pages 활성화 → 200 확인 자동화 |
+| `deploy.sh` | 저장소 확인 → 푸시 → Pages 상태 확인 → 200 확인 자동화 |
 
 ## 모드
 
@@ -30,7 +30,7 @@
 
 ## 피클 초대 링크 바꾸기 (1줄)
 
-`index.html`의 `CONFIG` 객체에서 `inviteUrl` 한 줄만 바꾸고 `bash deploy.sh`를 다시 실행하면 됩니다.
+`index.html`의 `CONFIG` 객체에서 `inviteUrl` 한 줄만 바꾸고 GitHub에 반영하면 됩니다.
 (현재 연결값: `https://pickle.com/i/4ZJ48L7PGX64` — 결과 화면 CTA 카드와 하단 고정 배너 모두 새 탭으로 열립니다.)
 
 ```js
@@ -43,14 +43,13 @@ var CONFIG = {
 
 `inviteUrl`을 `'#invite-pending'`처럼 `#`으로 시작하는 값으로 두면 CTA 클릭 시 "피클 초대 링크 준비 중" 안내 모달이 대신 뜹니다.
 
-## 배포
+## 배포 · 권한 메모
 
-```bash
-bash web-promo/deploy.sh
-```
+`bash web-promo/deploy.sh`는 계정 확인 → 저장소 확인 → 커밋/푸시 → Pages 상태 확인 → 공개 URL 200 확인까지 수행합니다.
 
-- `eodn0929-glitch/love-balance-play` 공개 저장소가 없으면 만들고, `main`에 푸시한 뒤 GitHub Pages를 활성화합니다.
-- 배포 후 `https://eodn0929-glitch.github.io/love-balance-play/`가 HTTP 200인지 확인합니다.
+- **저장소 생성·Pages 설정은 이미 완료**되어 있습니다(공개 저장소 `eodn0929-glitch/love-balance-play`, Pages `main / (root)`, HTTPS 강제).
+- 현재 Pickle의 GitHub 앱 연결은 **선택한 저장소(SHE-training)만** 접근하도록 되어 있고 앱 권한에 `Administration`(저장소 생성)·`Pages`(API로 Pages 켜기)가 없습니다. 그래서 이번 첫 배포는 로그인된 GitHub 웹 화면으로 저장소 생성·파일 업로드·Pages 설정을 마쳤습니다.
+- 앞으로 Pickle에서 `index.html`을 고쳐 바로 푸시(`deploy.sh`)하려면, GitHub → **Settings → Applications → Installed GitHub Apps → Pickle → Configure → Repository access** 에서 `love-balance-play`를 추가해 주세요. (Pages는 이미 켜져 있으므로 그 뒤로는 `deploy.sh`의 푸시만으로 재배포됩니다.)
 - GitHub 연결이 풀렸다면 Pickle 앱에서 GitHub(`@eodn0929-glitch`)을 다시 연결한 뒤 실행하세요.
 
 ## 검색엔진 등록 메모 (사용자 선택)
